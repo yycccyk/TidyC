@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "custodian-cleaner"
+version = "0.1.0"
+description = "Open-source C: drive cleanup tool inspired by WPS Cleanup Master"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Custodian Contributors" }]
+keywords = ["cleanup", "disk", "windows", "cleaner"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "send2trash>=1.8.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.3.0",
+    "pytest>=7.4.0",
+]
+# GUI uses the Python standard library (tkinter). On Linux install python3-tk.
+
+[project.scripts]
+custodian = "custodian.main:main"
+
+[project.urls]
+Homepage = "https://github.com/example/Custodian"
+Issues = "https://github.com/example/Custodian/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+custodian = ["gui/assets/*", "resources/*"]
