@@ -116,7 +116,7 @@ def relaunch_as_admin() -> bool:
         src = Path(__file__).resolve().parents[2]
         py = sys.executable
         # Prefer packaged exe if present (has admin manifest)
-        for name in ("Custodian.exe", "CustodianApp.exe"):
+        for name in ("TidyC.exe", "Custodian.exe", "CustodianApp.exe"):
             exe = root / "dist" / name
             if exe.exists():
                 rc = ctypes.windll.shell32.ShellExecuteW(

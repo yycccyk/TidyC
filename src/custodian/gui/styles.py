@@ -1,39 +1,163 @@
-"""Color tokens & font helpers for the tkinter UI."""
+"""Color tokens, typography, and ttk styling for the TidyC UI."""
+
+from __future__ import annotations
+
+import tkinter as tk
+from tkinter import ttk
 
 COLORS = {
-    "sidebar": "#1DBF73",
-    "sidebar_dark": "#16a862",
-    "sidebar_hover": "#17a863",
-    "sidebar_active": "#0f8a4e",
-    "sidebar_text": "#eafff4",
-    "sidebar_muted": "#c8f5dc",
-    "bg": "#EEF2F0",
+    # Layout & surfaces
+    "bg": "#F5F7FA",
+    "sidebar": "#F0F4F8",
+    "sidebar_border": "#E2E8F0",
+    "sidebar_dark": "#E2E8F0",
+    "sidebar_hover": "#E5ECF4",
+    "sidebar_active": "#E6F7F0",
+    "sidebar_active_fg": "#047857",
+    "sidebar_text": "#334155",
+    "sidebar_muted": "#64748B",
     "card": "#FFFFFF",
-    "card_soft": "#FBFCFC",
-    "border": "#DDE5E1",
-    "border_soft": "#E8EEEb",
-    "primary": "#1DBF73",
-    "primary_hover": "#17a863",
-    "text": "#2A2A2A",
-    "muted": "#8A8F8C",
-    "accent": "#1DBF73",
-    "orange": "#FF8A3D",
-    "warn": "#FF8A3D",
-    "link": "#2B7DE9",
-    "danger": "#E74C3C",
-    "row": "#F7FAF8",
-    "shadow": "#D5DDD8",
+    "card_hover": "#F8FCFA",
+    "card_soft": "#F8FAFC",
+    "border": "#DCE3EC",
+    "border_soft": "#E6ECF2",
+    "shadow": "#E2E8F0",
+    # Brand & accents
+    "primary": "#10B981",
+    "primary_hover": "#059669",
+    "primary_soft": "#ECFDF5",
+    "primary_dark": "#047857",
+    "accent": "#10B981",
+    # Text hierarchy
+    "text": "#0F172A",
+    "text_secondary": "#334155",
+    "muted": "#64748B",
+    # Semantic & status
+    "orange": "#EA580C",
+    "warn": "#D97706",
+    "link": "#2563EB",
+    "danger": "#DC2626",
+    "danger_hover": "#B91C1C",
+    "row": "#F8FAFC",
+    "row_alt": "#F1F5F9",
+    "safe_bg": "#ECFDF5",
+    "safe_fg": "#047857",
+    "caution_bg": "#FFF7ED",
+    "caution_fg": "#C2410C",
+    "danger_bg": "#FEF2F2",
+    "danger_fg": "#B91C1C",
+    "admin_bg": "#EFF6FF",
+    "admin_fg": "#1D4ED8",
+    "track": "#E2E8F0",
 }
 
 FONTS = {
-    "title": ("Microsoft YaHei UI", 22, "bold"),
-    "h1": ("Microsoft YaHei UI", 18, "bold"),
-    "h2": ("Microsoft YaHei UI", 15, "bold"),
-    "body": ("Microsoft YaHei UI", 12),
-    "body_bold": ("Microsoft YaHei UI", 12, "bold"),
-    "small": ("Microsoft YaHei UI", 11),
-    "tiny": ("Microsoft YaHei UI", 10),
-    "btn": ("Microsoft YaHei UI", 12, "bold"),
-    "card_name": ("Microsoft YaHei UI", 12),
+    "hero": ("Microsoft YaHei UI", 19, "bold"),
+    "title": ("Microsoft YaHei UI", 16, "bold"),
+    "h1": ("Microsoft YaHei UI", 14, "bold"),
+    "h2": ("Microsoft YaHei UI", 12, "bold"),
+    "body": ("Microsoft YaHei UI", 10),
+    "body_bold": ("Microsoft YaHei UI", 10, "bold"),
+    "small": ("Microsoft YaHei UI", 9),
+    "small_bold": ("Microsoft YaHei UI", 9, "bold"),
+    "tiny": ("Microsoft YaHei UI", 8),
+    "btn": ("Microsoft YaHei UI", 10, "bold"),
+    "card_name": ("Microsoft YaHei UI", 10, "bold"),
     "card_size": ("Microsoft YaHei UI", 11, "bold"),
+    "mono": ("Consolas", 9),
 }
+
+
+def configure_ttk_styles(root: tk.Misc) -> ttk.Style:
+    """Configure a cohesive light Fluent-like ttk theme."""
+    style = ttk.Style(root)
+    try:
+        style.theme_use("clam")
+    except tk.TclError:
+        pass
+
+    style.configure("TFrame", background=COLORS["bg"])
+    style.configure("Card.TFrame", background=COLORS["card"])
+
+    # Subtle modern scrollbar
+    style.configure(
+        "Vertical.TScrollbar",
+        background="#CBD5E1",
+        troughcolor=COLORS["bg"],
+        bordercolor=COLORS["bg"],
+        darkcolor="#CBD5E1",
+        lightcolor="#CBD5E1",
+        arrowcolor=COLORS["muted"],
+        relief="flat",
+        gripcount=0,
+        width=10,
+    )
+    style.map(
+        "Vertical.TScrollbar",
+        background=[("active", "#94A3B8"), ("pressed", "#64748B")],
+    )
+
+    style.configure(
+        "TProgressbar",
+        troughcolor=COLORS["track"],
+        background=COLORS["primary"],
+        bordercolor=COLORS["track"],
+        lightcolor=COLORS["primary"],
+        darkcolor=COLORS["primary"],
+        thickness=10,
+    )
+
+    style.configure(
+        "TEntry",
+        fieldbackground="#FFFFFF",
+        foreground=COLORS["text"],
+        bordercolor=COLORS["border"],
+        lightcolor=COLORS["border"],
+        darkcolor=COLORS["border"],
+        insertcolor=COLORS["text"],
+        padding=(8, 5),
+    )
+    style.map(
+        "TEntry",
+        bordercolor=[("focus", COLORS["primary"])],
+        lightcolor=[("focus", COLORS["primary"])],
+    )
+
+    style.configure(
+        "TSpinbox",
+        fieldbackground="#FFFFFF",
+        foreground=COLORS["text"],
+        bordercolor=COLORS["border"],
+        arrowcolor=COLORS["muted"],
+        padding=(6, 4),
+    )
+
+    style.configure(
+        "Treeview",
+        background=COLORS["card"],
+        fieldbackground=COLORS["card"],
+        foreground=COLORS["text"],
+        bordercolor=COLORS["border_soft"],
+        rowheight=32,
+        font=FONTS["small"],
+    )
+    style.configure(
+        "Treeview.Heading",
+        background=COLORS["row_alt"],
+        foreground=COLORS["text_secondary"],
+        bordercolor=COLORS["border_soft"],
+        relief="flat",
+        font=FONTS["small_bold"],
+        padding=(10, 6),
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", COLORS["primary_soft"])],
+        foreground=[("selected", COLORS["text"])],
+    )
+    style.map(
+        "Treeview.Heading",
+        background=[("active", COLORS["sidebar_hover"])],
+    )
+
+    return style

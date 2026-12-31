@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "custodian-cleaner"
 version = "0.1.0"
-description = "Open-source C: drive cleanup tool inspired by WPS Cleanup Master"
+description = "TidyC — Open-source lightweight Windows C: drive cleanup tool"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Custodian Contributors" }]
+authors = [{ name = "TidyC Contributors" }]
 keywords = ["cleanup", "disk", "windows", "cleaner"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -31,10 +31,11 @@ dev = [
 
 [project.scripts]
 custodian = "custodian.main:main"
+tidyc = "custodian.main:main"
 
 [project.urls]
-Homepage = "https://github.com/example/Custodian"
-Issues = "https://github.com/example/Custodian/issues"
+Homepage = "https://github.com/yycccyk/Custodian"
+Issues = "https://github.com/yycccyk/Custodian/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

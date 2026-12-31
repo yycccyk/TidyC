@@ -50,7 +50,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name="Custodian",
+    name="TidyC",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

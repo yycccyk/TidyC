@@ -22,7 +22,7 @@ def _enable_dpi_awareness() -> None:
                 pass
         try:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-                "Custodian.Cleaner.1"
+                "TidyC.Cleaner.1"
             )
         except Exception:  # noqa: BLE001
             pass

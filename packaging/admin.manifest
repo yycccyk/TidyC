@@ -3,10 +3,10 @@
   <assemblyIdentity
     version="0.1.0.0"
     processorArchitecture="*"
-    name="Custodian.Cleaner"
+    name="TidyC.Cleaner"
     type="win32"
   />
-  <description>Custodian disk cleaner</description>
+  <description>TidyC Windows disk cleaner</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
       <requestedPrivileges>
