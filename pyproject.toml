@@ -34,8 +34,8 @@ custodian = "custodian.main:main"
 tidyc = "custodian.main:main"
 
 [project.urls]
-Homepage = "https://github.com/yycccyk/Custodian"
-Issues = "https://github.com/yycccyk/Custodian/issues"
+Homepage = "https://github.com/yycccyk/TidyC"
+Issues = "https://github.com/yycccyk/TidyC/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -4,12 +4,13 @@
 
 **轻量、透明、纯开源的 Windows C 盘清理与磁盘整理工具**
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows)](https://github.com/yycccyk/Custodian)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?style=flat-square&logo=windows)](https://github.com/yycccyk/TidyC)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![GUI](https://img.shields.io/badge/GUI-Pure%20Tkinter%20%C2%B7%20Zero%20Bloat-10B981?style=flat-square)](https://github.com/yycccyk/Custodian)
+[![GUI](https://img.shields.io/badge/GUI-Pure%20Tkinter%20%C2%B7%20Zero%20Bloat-10B981?style=flat-square)](https://github.com/yycccyk/TidyC)
+[![Release](https://img.shields.io/github/v/release/yycccyk/TidyC?style=flat-square&color=10B981&label=Release)](https://github.com/yycccyk/TidyC/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-047857?style=flat-square)](LICENSE)
 
-[核心特性](#-核心特性) ·
+[核心特性](#-为什么选择-tidyc) ·
 [功能模块](#-功能模块) ·
 [清理范围](#-内置清理范围) ·
 [安全机制](#-安全与透明机制) ·
@@ -122,11 +123,15 @@ TidyC 内置 **28 项**扫描规则，界面中按 4 大分组展示：
 - **操作系统**：Windows 10 / Windows 11
 - **Python 版本**：Python 3.10+（需包含标准库 `tkinter`，Windows 官方安装包默认自带）
 
-### 方式一：从源码运行
+### 方式一：直接下载 EXE（推荐，开箱即用）
+
+前往 [GitHub Releases](https://github.com/yycccyk/TidyC/releases/latest) 下载最新版的 **`TidyC.exe`**，无需安装 Python，直接双击即可运行（已内置管理员权限清单）。
+
+### 方式二：从源码运行
 
 ```bash
-git clone https://github.com/yycccyk/Custodian.git
-cd Custodian
+git clone https://github.com/yycccyk/TidyC.git
+cd TidyC
 
 python -m venv .venv
 .venv\Scripts\activate
@@ -135,9 +140,9 @@ pip install -e ".[dev]"
 python -m custodian
 ```
 
-或直接双击项目根目录的 **`启动TidyC.bat`**（会自动请求管理员权限并优先启动 `dist\TidyC.exe` 或 `.venv` 环境）。
+或直接双击项目根目录的 **`启动TidyC.bat`**（会自动请求管理员权限并优先启动 `dist\TidyC.exe`，未打包时自动调用 `.venv` 或系统 Python 从源码启动）。
 
-### 方式二：打包为单文件 EXE
+### 方式三：打包为单文件 EXE
 
 ```bash
 pip install -e ".[dev]"
